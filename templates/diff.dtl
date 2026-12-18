@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8"/>
+	<title>{{ title }}</title>
+	{% include "theme.dtl" %}
+	<style>
+		body { font-family: sans-serif; }
+		code, td.code, td.gutter, td.num { font-family: monospace; }
+		table.diff { border-collapse: collapse; width: 100%; font-size: 13px; }
+		td.gutter, td.num { color: var(--muted); text-align: right; padding: 0 0.6em; vertical-align: top; }
+		td.code { white-space: pre; width: 100%; tab-size: 4; }
+		tr.add td { background: var(--add); }
+		tr.del td { background: var(--del); }
+		tr.ctx td { background: var(--ctx); }
+		tr.gap td { padding: 0.6em 0; background: var(--gap); }
+		tr.line { cursor: pointer; }
+		form {
+			display: flex;
+			flex-direction: column;
+			gap: 0.4em;
+			align-items: flex-start;
+			max-width: 40em;
+			margin: 0.4em 0.6em 0.6em;
+			padding: 0.5em 0.75em;
+			background: var(--panel);
+			border: 1px solid var(--line);
+			font-size: 16px;
+		}
+		/* display:flex would override the hidden attribute. */
+		form[hidden] { display: none; }
+		textarea { width: 100%; min-height: 5em; resize: both; color: var(--fg); background: var(--panel); }
+		div.notes {
+			max-width: 40em;
+			margin: 0.4em 0.6em 0.6em;
+			padding: 0.5em 0.75em;
+			background: var(--panel);
+			border: 1px solid var(--line);
+			font-size: 16px;
+		}
+		div.notes div.note + div.note {
+			margin-top: 0.55em;
+			padding-top: 0.5em;
+			border-top: 1px solid var(--line-soft);
+		}
+		div.notes p { white-space: pre-wrap; margin: 0.15em 0 0; }
+		div.notes p.meta {
+			white-space: normal;
+			margin: 0;
+			color: var(--muted);
+			font-size: 13px;
+		}
+		div.notes p.meta button {
+			font: inherit;
+			padding: 0;
+			border: 0;
+			background: transparent;
+			color: inherit;
+			cursor: pointer;
+		}
+		form.ops {
+			display: none;
+		}
+		form div.actions {
+			display: flex;
+			flex-direction: row;
+			gap: 0.4em;
+			align-items: center;
+		}
+		form button {
+			font: inherit;
+			padding: 0.35em 0.7em;
+			border: 1px solid var(--line);
+			border-radius: 6px;
+			background: var(--btn);
+			color: var(--fg);
+			cursor: pointer;
+		}
+	</style>
+</head>
+<body>
+	{% include "theme_toggle.dtl" %}
+	{% include "nav.dtl" %}
+	<h1>{{ title }}</h1>
+	{% autoescape off %}{{ diff }}{% endautoescape %}
+	{% include "nav.dtl" %}
+	<script>
+		document.querySelectorAll("tr.line").forEach(function (row) {
+			row.addEventListener("click", function () {
+				var form = row.nextElementSibling.querySelector("form.comment");
+				form.hidden = false;
+				form.querySelector("textarea").focus();
+			});
+		});
+		document.querySelectorAll("button.edit").forEach(function (button) {
+			button.addEventListener("click", function () {
+				var form = button.closest("div.note").querySelector("form.revise");
+				form.hidden = false;
+				form.querySelector("textarea").focus();
+			});
+		});
+		document.querySelectorAll("button.close").forEach(function (button) {
+			button.addEventListener("click", function () {
+				button.form.hidden = true;
+			});
+		});
+	</script>
+</body>
+</html>

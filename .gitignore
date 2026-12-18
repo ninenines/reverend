@@ -1,0 +1,10 @@
+/comments
+.erlang.mk
+_rel
+deps
+ebin
+lock.mk
+logs
+*.beam
+*.d
+*.plt

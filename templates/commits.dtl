@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8"/>
+	<title>reverend</title>
+	{% include "theme.dtl" %}
+	<style>
+		body { font-family: sans-serif; }
+		code { font-family: monospace; }
+		p.summary code { color: var(--fg); }
+		ul.commits { list-style: none; padding: 0; }
+		ul.commits li { margin: 0.4em 0; }
+		ul.commits .stat { margin-left: 0.75em; color: var(--muted); }
+		.add { color: var(--plus); }
+		.del { color: var(--minus); }
+	</style>
+</head>
+<body>
+	{% include "theme_toggle.dtl" %}
+	<h1>reverend</h1>
+	{% if configured %}
+	{% for project in projects %}
+	{% if project.read %}
+	<p class="summary"><code>{{ project.name }}</code> <code>{{ project.branch }}</code> · {{ project.count }} · <a href="{{ project.branch_href }}">All changes</a> · {{ project.files }} <span class="add">+{{ project.added }}</span> <span class="del">-{{ project.removed }}</span></p>
+	{% if not project.commits %}
+	<p>No commits on this branch.</p>
+	{% else %}
+	<ul class="commits">
+		{% for commit in project.commits %}
+		<li><a href="{{ commit.href }}"><code>{{ commit.short }}</code></a> <a href="{{ commit.href }}">{{ commit.subject }}</a> <span class="stat">{{ commit.files }} <span class="add">+{{ commit.added }}</span> <span class="del">-{{ commit.removed }}</span></span></li>
+		{% endfor %}
+	</ul>
+	{% endif %}
+	{% else %}
+	<p class="summary"><code>{{ project.name }}</code> could not be read.</p>
+	{% endif %}
+	{% endfor %}
+	{% else %}
+	<p>Set the <code>repos</code> application environment to the Git repositories to review.</p>
+	{% endif %}
+</body>
+</html>

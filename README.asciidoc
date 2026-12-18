@@ -1,0 +1,147 @@
+= Reverend
+
+Reverend is a local interface for reviewing Git branches.
+It shows the commits on one or more checkouts and lets you
+attach comments to lines of the diff.
+
+It listens on the loopback interface only.
+
+== Requirements
+
+* Erlang/OTP 27.0 or greater
+* Git
+* GNU source-highlight, for syntax highlighting.
+  Without it, lines are shown as plain text.
+  AsciiDoc highlighting uses the language file shipped in `priv/`
+
+== Build
+
+[source,console]
+----
+make
+make rel
+----
+
+The release is `_rel/reverend_release`. It includes the
+current `config/sys.config`. After changing that file,
+run `make rel` again, or edit the copy at
+`_rel/reverend_release/releases/1/sys.config`.
+A code change also needs `make rel` before the
+running release picks it up.
+
+== Configuration
+
+`config/sys.config` names the checkouts to review and the
+file that stores comments:
+
+[source,erlang]
+----
+[
+	{reverend, [
+		{repos, [
+			{cowboy, "/home/user/cowboy"},
+			{cowlib, "/home/user/cowlib"}
+		]},
+		{comments_file, "comments"}
+	]}
+].
+----
+
+Each entry is `{Name, Path}`. `Name` is the name used in
+URLs. It may contain letters, digits, `_`, `.` and `-`.
+`Path` is the absolute path of a Git checkout. Names must
+be unique. The order in the list is the order on the index.
+
+The index shows the directory name of `Path`, which may
+differ from `Name`. A checkout that Git cannot read is
+reported on the index. The others are still shown.
+
+With no `repos` setting, or an empty one, the index asks
+you to configure it.
+
+`comments_file` is the path of the comment file. It
+defaults to `comments`. The file is created so that only
+its owner can read and write it. A relative path is
+relative to the release directory, `_rel/reverend_release`.
+
+The default port is 8080. Set `{port, Port}` to change it.
+
+== Run
+
+[source,console]
+----
+_rel/reverend_release/bin/reverend_release foreground
+----
+
+Open http://127.0.0.1:8080/. `localhost` is also accepted.
+Another host name is rejected.
+
+`make run` starts the same release, and it needs a terminal.
+
+== Reviewing
+
+The index lists every configured checkout. For each one it
+shows the branch, how many commits are on it, a link to
+all of those changes, and the size of that range. The
+commits are listed from oldest to newest. Each line shows
+the commit's own size.
+
+The commits are those on `HEAD` after the merge-base with
+the branch's upstream. A branch with no upstream uses
+`master`, or `main` when `master` does not exist.
+
+`/Name` is the index for that checkout. `/Name/branch` is
+the combined diff. `/Name/commit/Sha` is one commit, compared
+with its parent.
+
+On a diff, Back returns to the index. Prev and Next step
+to the older and newer commit. The menu between them lists
+all changes and every commit on the branch.
+
+A blank line separates hunks. The button in the corner
+follows the system color scheme until you choose light or dark.
+
+== Comments
+
+Click a line to write a comment, then Comment. Close hides
+the form without sending it. A line that already has a
+comment keeps the form open.
+
+Each comment shows when it was written and a short link to
+the commit it was written on. Edit and Delete are on that
+line. Edit then Save replaces the text. Delete keeps the
+comment and shows `[deleted]`, so later comments keep their
+numbers. A comment is `#comment-N` in the page address.
+`N` is its place in the file and does not change.
+
+A comment is shown again on a later diff of the same
+checkout when that line can still be found. It links back
+to the commit it was written on.
+
+Comments are Erlang terms, one per line:
+
+[source,erlang]
+----
+{<<"cowboy">>, <<"<40-byte sha>">>, <<"src/cowboy.erl">>, 10, <<"Text">>}.
+----
+
+The last element is the atom `deleted` after Delete.
+The file starts with `%% coding: latin-1` so that bytes
+outside of ASCII can be read back.
+
+== Tests
+
+[source,console]
+----
+make ct
+make dialyze
+----
+
+`make ct-http` runs the HTTP suite.
+
+== Assistant skill
+
+`skills/reverend/` is a skill an assistant can use to
+start reverend and answer the line comments. It is not
+loaded from this repository. Copy that directory into the
+directory where the assistant loads skills.

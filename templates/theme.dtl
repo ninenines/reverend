@@ -1,0 +1,170 @@
+<script>
+(function () {
+	try {
+		var theme = localStorage.getItem("reverend-theme");
+		if (theme === "light" || theme === "dark") {
+			document.documentElement.setAttribute("data-theme", theme);
+		}
+	} catch (e) {}
+})();
+</script>
+<style>
+	:root {
+		color-scheme: light;
+		--bg: #ffffff;
+		--fg: #24292f;
+		--muted: #57606a;
+		--faint: #8c959f;
+		--line: #d0d7de;
+		--line-soft: #d8dee4;
+		--panel: #ffffff;
+		--btn: #f6f8fa;
+		--add: #e6ffec;
+		--del: #ffebe9;
+		--ctx: #ffffff;
+		--gap: #ffffff;
+		--link: #0969da;
+		--plus: #1a7f37;
+		--minus: #cf222e;
+		--k000000: #000000;
+		--k33CC00: #33CC00;
+		--kFF0000: #FF0000;
+		--k990000: #990000;
+		--k0000FF: #0000FF;
+		--k9A1900: #9A1900;
+		--kCC33CC: #CC33CC;
+		--kFFCC00: #FFCC00;
+		--k66FFFF: #66FFFF;
+		--k993399: #993399;
+		--kFF6600: #FF6600;
+		--kFF9900: #FF9900;
+		--k33FF33: #33FF33;
+		--k009900: #009900;
+		--k008080: #008080;
+		--k808080: #808080;
+		--k000080: #000080;
+		--kFFFFFF: #FFFFFF;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) {
+			color-scheme: dark;
+			--bg: #0d1117;
+			--fg: #e6edf3;
+			--muted: #8b949e;
+			--faint: #6e7681;
+			--line: #30363d;
+			--line-soft: #21262d;
+			--panel: #161b22;
+			--btn: #21262d;
+			--add: #12261e;
+			--del: #2a1618;
+			--ctx: #0d1117;
+			--gap: #0d1117;
+			--link: #58a6ff;
+			--plus: #3fb950;
+			--minus: #f85149;
+			--k000000: #e6edf3;
+			--k33CC00: #3fb950;
+			--kFF0000: #ff7b72;
+			--k990000: #ffa198;
+			--k0000FF: #58a6ff;
+			--k9A1900: #b69a78;
+			--kCC33CC: #f778ba;
+			--kFFCC00: #e3b341;
+			--k66FFFF: #56d4dd;
+			--k993399: #d2a8ff;
+			--kFF6600: #ffa657;
+			--kFF9900: #ffb357;
+			--k33FF33: #7ee787;
+			--k009900: #56d364;
+			--k008080: #39c5cf;
+			--k808080: #8b949e;
+			--k000080: #b392f0;
+			--kFFFFFF: #ffffff;
+		}
+	}
+	:root[data-theme="dark"] {
+		color-scheme: dark;
+		--bg: #0d1117;
+		--fg: #e6edf3;
+		--muted: #8b949e;
+		--faint: #6e7681;
+		--line: #30363d;
+		--line-soft: #21262d;
+		--panel: #161b22;
+		--btn: #21262d;
+		--add: #12261e;
+		--del: #2a1618;
+		--ctx: #0d1117;
+		--gap: #0d1117;
+		--link: #58a6ff;
+		--plus: #3fb950;
+		--minus: #f85149;
+		--k000000: #e6edf3;
+		--k33CC00: #3fb950;
+		--kFF0000: #ff7b72;
+		--k990000: #ffa198;
+		--k0000FF: #58a6ff;
+		--k9A1900: #b69a78;
+		--kCC33CC: #f778ba;
+		--kFFCC00: #e3b341;
+		--k66FFFF: #56d4dd;
+		--k993399: #d2a8ff;
+		--kFF6600: #ffa657;
+		--kFF9900: #ffb357;
+		--k33FF33: #7ee787;
+		--k009900: #56d364;
+		--k008080: #39c5cf;
+		--k808080: #8b949e;
+		--k000080: #b392f0;
+		--kFFFFFF: #ffffff;
+	}
+	html, body { background: var(--bg); color: var(--fg); }
+	body { padding-right: 3rem; }
+	a { color: var(--link); }
+	/* source-highlight sets font colors for a light page. */
+	td.code font[color="#000000"] { color: var(--k000000); }
+	td.code font[color="#33CC00"] { color: var(--k33CC00); }
+	td.code font[color="#FF0000"] { color: var(--kFF0000); }
+	td.code font[color="#990000"] { color: var(--k990000); }
+	td.code font[color="#0000FF"] { color: var(--k0000FF); }
+	td.code font[color="#9A1900"] { color: var(--k9A1900); }
+	td.code font[color="#CC33CC"] { color: var(--kCC33CC); }
+	td.code font[color="#FFCC00"] { color: var(--kFFCC00); }
+	td.code font[color="#66FFFF"] { color: var(--k66FFFF); }
+	td.code font[color="#993399"] { color: var(--k993399); }
+	td.code font[color="#FF6600"] { color: var(--kFF6600); }
+	td.code font[color="#FF9900"] { color: var(--kFF9900); }
+	td.code font[color="#33FF33"] { color: var(--k33FF33); }
+	td.code font[color="#009900"] { color: var(--k009900); }
+	td.code font[color="#008080"] { color: var(--k008080); }
+	td.code font[color="#808080"] { color: var(--k808080); }
+	td.code font[color="#000080"] { color: var(--k000080); }
+	td.code font[color="#FFFFFF"] { color: var(--kFFFFFF); }
+	/* The icon is the style a click selects. */
+	button.theme {
+		position: fixed;
+		top: 0.65rem;
+		right: 0.65rem;
+		z-index: 5;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		background: var(--btn);
+		color: var(--fg);
+		cursor: pointer;
+	}
+	button.theme .moon { display: block; }
+	button.theme .sun { display: none; }
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) button.theme .moon { display: none; }
+		:root:not([data-theme="light"]) button.theme .sun { display: block; }
+	}
+	:root[data-theme="dark"] button.theme .moon { display: none; }
+	:root[data-theme="dark"] button.theme .sun { display: block; }
+</style>

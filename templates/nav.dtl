@@ -1,0 +1,62 @@
+<style>
+	nav {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5em;
+		margin: 0.75em 0 1em;
+	}
+	nav .step {
+		font: inherit;
+		padding: 0.35em 0.7em;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		background: var(--btn);
+		color: var(--fg);
+		text-decoration: none;
+	}
+	nav button.step:disabled { color: var(--faint); }
+	nav details { min-width: 12em; }
+	nav summary {
+		cursor: pointer;
+		padding: 0.35em 0.7em;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		background: var(--btn);
+	}
+	nav .menu {
+		margin-top: 0.25em;
+		border: 1px solid var(--line);
+		background: var(--panel);
+		max-height: 20em;
+		overflow: auto;
+	}
+	nav .menu a {
+		display: block;
+		padding: 0.3em 0.7em;
+		color: var(--fg);
+		text-decoration: none;
+	}
+	nav .menu a.here { font-weight: bold; }
+</style>
+<nav>
+	<a class="step" href="/">Back</a>
+	{% if prev_href %}
+	<a class="step" href="{{ prev_href }}">Prev</a>
+	{% else %}
+	<button type="button" class="step" disabled>Prev</button>
+	{% endif %}
+	<details>
+		<summary>{% if label_short %}{{ label_subject }} <code>{{ label_short }}</code>{% else %}{{ label_subject }}{% endif %}</summary>
+		<div class="menu">
+			<a href="{{ branch_href }}"{% if branch_here %} class="here"{% endif %}>All changes</a>
+			{% for commit in commits %}
+			<a href="{{ commit.href }}"{% if commit.here %} class="here"{% endif %}>{{ commit.subject }} <code>{{ commit.short }}</code></a>
+			{% endfor %}
+		</div>
+	</details>
+	{% if next_href %}
+	<a class="step" href="{{ next_href }}">Next</a>
+	{% else %}
+	<button type="button" class="step" disabled>Next</button>
+	{% endif %}
+</nav>

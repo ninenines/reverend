@@ -1,0 +1,33 @@
+# AsciiDoc language definition for GNU source-highlight.
+# Slashes are concatenated so this file contains no slash-slash token.
+
+vardef SL = '/'
+
+# Block comment: a line that is only four slashes, through the next such line.
+comment delim '^' + $SL + $SL + $SL + $SL + '$' '^' + $SL + $SL + $SL + $SL + '$' multiline
+
+# One-line titles, = through ======, each followed by a blank.
+keyword = '^={1,6}[[:blank:]].*'
+
+# Line comment: first non-blank characters are two slashes.
+comment start '^[[:blank:]]*' + '/' + '/'
+
+# Delimited-block fences that occupy the whole line (four or more).
+symbol = '^-{4,}$'
+symbol = '^={4,}$'
+symbol = '^\*{4,}$'
+symbol = '^_{4,}$'
+symbol = '^\.{4,}$'
+symbol = '^\+{4,}$'
+
+# Preprocessor-style macros and line-leading link, xref, and image macros.
+preproc = '^include::|^ifdef::|^ifndef::|^ifeval::|^endif::'
+preproc = '^link:|^xref:|^image::?'
+
+# Attribute entries: :name: or :name: value.
+type = '^:[A-Za-z0-9_-]+:.*'
+
+# Inline monospace, bold, and emphasis. These must not win over the line rules above.
+string delim "`" "`"
+string = '\*(?=[[:alnum:]])[^\*]*\*'
+string = '(?<![[:alnum:]_])_(?=[[:alnum:]])[^_]*_(?![[:alnum:]_])'
